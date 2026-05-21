@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>울산 창업 & 미니게임 통합 포털</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Orbitron:wght@400;700&family=Jua&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            scroll-behavior: smooth; 
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+        }
+        .card-hover:hover { 
+            transform: translateY(-5px); 
+            transition: all 0.3s ease; 
+        }
+        /* Custom fonts for games */
+        .font-retro { font-family: 'Orbitron', sans-serif; }
+        .font-jua { font-family: 'Jua', sans-serif; }
+        
+        /* Smooth tab transition */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="gradient-bg border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('guide')">
+                <span class="text-2xl">🚀</span>
+                <span class="text-xl font-bold tracking-wider text-blue-400">ULSAN PORTAL</span>
+            </div>
+            <!-- Tab Buttons -->
+            <nav class="flex space-x-1 bg-slate-800 p-1 rounded-xl">
+                <button onclick="switchTab('guide')" id="btn-guide" class="px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white">
+                    <i class="fas fa-lightbulb mr-1.5"></i> 창업 가이드
+                </button>
+                <button onclick="switchTab('tetris')" id="btn-tetris" class="px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white">
+                    <i class="fas fa-cubes mr-1.5"></i> 테트리스
+                </button>
+                <button onclick="switchTab('volleyball')" id="btn-volleyball" class="px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white">
+                    <i class="fas fa-volleyball mr-1.5"></i> 포켓몬 배구
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- ================= TAB 1: STARTUP GUIDE ================= -->
+        <div id="tab-guide" class="tab-content active space-y-12">
+            <!-- Hero banner inside guide -->
+            <div class="bg-gradient-to-r from-blue-900 to-indigo-900 rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">⚓</div>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight">울산 외식업 & 주점 창업 성공 가이드</h1>
+                <p class="text-lg md:text-xl text-blue-200 max-w-2xl mx-auto">대한민국 산업 수도 울산의 특성을 고려한 핵심 타겟 전략과 입지 분석</p>
+            </div>
+
+            <!-- Three major concepts -->
+            <div>
+                <h2 class="text-2xl font-bold text-blue-400 mb-6 text-center sm:text-left"><i class="fas fa-magic mr-2"></i>울산 맞춤형 참신한 컨셉 아이디어</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Concept 1 -->
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 card-hover">
+                        <div class="text-blue-500 text-4xl mb-4"><i class="fas fa-industry"></i></div>
+                        <h3 class="text-lg font-bold mb-2 text-white">인더스트리얼 펍</h3>
+                        <p class="text-slate-400 text-sm mb-4">공업 정체성을 모티브로 삼아, 공장 시설을 연상시키는 인테리어로 트렌디하게 연출한 수제맥주/하이볼 전문 공간.</p>
+                        <span class="text-xs bg-blue-900/50 text-blue-300 px-2.5 py-1 rounded-full">추천 상권: 삼산/달동</span>
+                    </div>
+                    <!-- Concept 2 -->
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 card-hover">
+                        <div class="text-indigo-500 text-4xl mb-4"><i class="fas fa-utensils"></i></div>
+                        <h3 class="text-lg font-bold mb-2 text-white">프라이빗 오마카세</h3>
+                        <p class="text-slate-400 text-sm mb-4">대기업 임원 및 팀 단위의 고소득 고급 회식 수요를 겨냥해 프라이빗한 개별 룸으로만 구성된 한우/해산물 요리점.</p>
+                        <span class="text-xs bg-indigo-900/50 text-indigo-300 px-2.5 py-1 rounded-full">추천 상권: 명촌/삼산</span>
+                    </div>
+                    <!-- Concept 3 -->
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 card-hover">
+                        <div class="text-emerald-500 text-4xl mb-4"><i class="fas fa-leaf"></i></div>
+                        <h3 class="text-lg font-bold mb-2 text-white">웰니스 퓨전 주막</h3>
+                        <p class="text-slate-400 text-sm mb-4">태화강의 자연 경관을 누리며 현대식 한옥 소반에서 시원한 배 스무디 막걸리와 미나리전을 즐기는 힐링 촌캉스 감성 주점.</p>
+                        <span class="text-xs bg-emerald-900/50 text-emerald-300 px-2.5 py-1 rounded-full">추천 상권: 태화강 국가정원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location analysis -->
+            <div class="bg-slate-800/50 rounded-3xl p-6 md:p-8 border border-slate-700">
+                <h2 class="text-2xl font-bold text-blue-400 mb-6"><i class="fas fa-map-marked-alt mr-2"></i>지역 상권 집중 분석 및 추천 입지</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Spot 1 -->
+                    <div class="p-5 bg-slate-800 rounded-xl border border-slate-700/60">
+                        <span class="inline-block bg-red-950 text-red-400 text-xs px-2.5 py-1 rounded-md font-bold mb-2">HOT 유동인구 1위</span>
+                        <h4 class="text-lg font-bold text-white mb-2">남구 삼산/달동</h4>
+                        <p class="text-slate-400 text-sm">트렌드 변화가 가장 빠르고 2030 젊은 유동인구가 집중되는 최대 번화가. 감성 주점이나 세련된 이자카야 추천.</p>
+                    </div>
+                    <!-- Spot 2 -->
+                    <div class="p-5 bg-slate-800 rounded-xl border border-slate-700/60">
+                        <span class="inline-block bg-emerald-950 text-emerald-400 text-xs px-2.5 py-1 rounded-md font-bold mb-2">힐링 & 뷰맛집</span>
+                        <h4 class="text-lg font-bold text-white mb-2">중구 성남/태화강</h4>
+                        <p class="text-slate-400 text-sm">주말 가족/연인 나들이 인구가 많아 태화강 조망권이나 감성 주택 개조 상권이 유리. 주말 위주 영업 전략 수립 권장.</p>
+                    </div>
+                    <!-- Spot 3 -->
+                    <div class="p-5 bg-slate-800 rounded-xl border-2 border-amber-500/40 relative">
+                        <span class="absolute top-4 right-4 text-amber-500 text-xl"><i class="fas fa-star animate-pulse"></i></span>
+                        <span class="inline-block bg-amber-950 text-amber-400 text-xs px-2.5 py-1 rounded-md font-bold mb-2">요즘 대세! 주거 다크호스</span>
+                        <h4 class="text-lg font-bold text-white mb-2">북구 송정지구 / 신도시</h4>
+                        <p class="text-slate-400 text-sm"><strong>젊은 신혼부부와 3040 가족 단위 거주층</strong>이 밀집한 핫플레이스. 키즈 존이 있는 트렌디한 패밀리 레스토랑이나 브런치 카페, 깔끔한 식당가 최적지.</p>
+                    </div>
+                    <!-- Spot 4 -->
+                    <div class="p-5 bg-slate-800 rounded-xl border border-slate-700/60">
+                        <span class="inline-block bg-blue-950 text-blue-400 text-xs px-2.5 py-1 rounded-md font-bold mb-2">안정적인 구매력</span>
+                        <h4 class="text-lg font-bold text-white mb-2">울주 범서(구영리) / 언양</h4>
+                        <p class="text-slate-400 text-sm">KTX 역세권 유입과 고소득 연구/가족 주거 지역. 주말에 멀리 나가지 않고 가까운 외식을 선호하는 든든한 고정 수요층 확보 가능.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Tip Grid -->
+            <div class="text-center bg-blue-950/20 py-8 rounded-2xl border border-blue-900/50">
+                <p class="text-amber-400 font-bold mb-4">📢 꼭 기억해야 할 울산 외식업의 황금률</p>
+                <div class="max-w-xl mx-auto text-left px-6 space-y-3 text-slate-300 text-sm">
+                    <p class="flex items-start"><span class="text-blue-500 mr-2">✔</span>울산은 자차 보급률이 월등히 높습니다. 상가 계약 전 인근에 공영 주차장이나 자체 주차 공간 유무를 무조건 확인하세요!</p>
+                    <p class="flex items-start"><span class="text-blue-500 mr-2">✔</span>직장인의 지갑을 열려면 '주중 저녁 단체 예약 서비스'나 '확실하게 격식 있는 공간 연출' 중 하나를 완벽하게 타겟팅해야 합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 2: TETRIS GAME ================= -->
+        <div id="tab-tetris" class="tab-content">
+            <div class="flex flex-col items-center">
+                <div class="text-center mb-4">
+                    <h2 class="text-3xl font-extrabold text-blue-400 font-retro mb-1">ULSAN INDUSTRIAL TETRIS</h2>
+                    <p class="text-slate-400 text-sm">울산 공장의 파이프와 철근 조립을 형상화한 하이테크 테트리스</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center justify-center w-full max-w-2xl">
+                    <!-- Sidebar info for Tetris -->
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 w-full md:w-48 text-center space-y-4">
+                        <div>
+                            <div class="text-slate-400 text-xs uppercase tracking-wider">SCORE</div>
+                            <div id="score" class="text-3xl font-bold font-retro text-blue-400">0</div>
+                        </div>
+                        <div>
+                            <div class="text-slate-400 text-xs uppercase tracking-wider">NEXT</div>
+                            <div class="flex justify-center mt-2">
+                                <canvas id="next-canvas" width="80" height="80" class="border border-slate-700 bg-slate-900/60 rounded-lg"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas container with Game Over overlay -->
+                    <div class="relative">
+                        <canvas id="game-canvas" width="240" height="400" class="rounded-xl"></canvas>
+                        
+                        <!-- Game Over Overlay -->
+                        <div id="game-over" class="hidden absolute inset-0 bg-slate-950/90 rounded-xl flex flex-col items-center justify-center text-center p-4">
+                            <h2 class="text-3xl font-bold text-red-500 font-retro mb-4">SYSTEM JAMMED<br>(GAME OVER)</h2>
+                            <button onclick="resetGame()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-bold transition shadow-lg">REBOOT</button>
+                        </div>
+
+                        <!-- Start Screen Overlay -->
+                        <div id="start-screen" class="absolute inset-0 bg-slate-950/95 rounded-xl flex flex-col items-center justify-center text-center p-4">
+                            <h2 class="text-xl font-bold mb-6 font-retro text-blue-400">SYSTEM READY</h2>
+                            <button onclick="startGame()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-lg font-retro">ENGAGE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls for Tetris -->
+                <div class="grid grid-cols-3 gap-3 mt-6 md:hidden w-full max-w-xs">
+                    <div></div>
+                    <button onclick="playerRotate(1)" class="bg-slate-800 p-4 rounded-xl border border-slate-700 active:bg-slate-700 text-lg"><i class="fas fa-rotate-right"></i></button>
+                    <div></div>
+                    <button onclick="playerMove(-1)" class="bg-slate-800 p-4 rounded-xl border border-slate-700 active:bg-slate-700 text-lg"><i class="fas fa-arrow-left"></i></button>
+                    <button onclick="playerDrop()" class="bg-slate-800 p-4 rounded-xl border border-slate-700 active:bg-slate-700 text-lg"><i class="fas fa-arrow-down"></i></button>
+                    <button onclick="playerMove(1)" class="bg-slate-800 p-4 rounded-xl border border-slate-700 active:bg-slate-700 text-lg"><i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <div class="hidden md:block mt-6 text-slate-500 text-xs text-center font-retro">
+                    PC Controls: ← / → (Move) | ↑ (Rotate) | ↓ (Soft Drop)
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 3: POKEMON VOLLEYBALL ================= -->
+        <div id="tab-volleyball" class="tab-content">
+            <div class="flex flex-col items-center">
+                <div class="text-center mb-4">
+                    <h2 class="text-3xl font-extrabold text-yellow-400 font-jua tracking-wider mb-1">포켓몬 배구 피카츄 에디션</h2>
+                    <p class="text-slate-400 text-sm font-jua">1P vs 2P 모드로 진행하는 추억의 배구 게임!</p>
+                </div>
+
+                <!-- Scoreboard for Volleyball -->
+                <div class="flex justify-center gap-12 bg-slate-800 px-6 py-2.5 rounded-full border border-slate-700 mb-4 font-jua text-xl">
+                    <div class="text-yellow-400">P1 (피카츄): <span id="score1" class="font-bold">0</span></div>
+                    <div class="text-blue-400">P2 (팽도리): <span id="score2" class="font-bold">0</span></div>
+                </div>
+
+                <!-- Canvas and Menu overlay -->
+                <div class="relative w-full max-w-[800px] aspect-[8/5] overflow-hidden rounded-2xl border-4 border-slate-700">
+                    <canvas id="gameCanvas" class="w-full h-full bg-cyan-900"></canvas>
+
+                    <!-- Volleyball Game Over / Reset Menu -->
+                    <div id="vball-startMenu" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center text-center p-4">
+                        <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 max-w-md w-full shadow-2xl">
+                            <h3 class="text-3xl font-extrabold text-yellow-400 mb-6 font-jua">포켓몬 배구 배틀</h3>
+                            <div class="text-left text-slate-300 text-sm space-y-3 mb-6 bg-slate-950 p-4 rounded-xl font-mono">
+                                <p class="text-yellow-400 font-bold font-jua">⚡ 1P (왼쪽 피카츄)</p>
+                                <p>• 이동: A, D | 점프: W</p>
+                                <p>• 스파이크: F (공 칠 때 누르고 있기)</p>
+                                <hr class="border-slate-800">
+                                <p class="text-blue-400 font-bold font-jua">💧 2P (오른쪽 팽도리)</p>
+                                <p>• 이동: ←, → | 점프: ↑</p>
+                                <p>• 스파이크: L (공 칠 때 누르고 있기)</p>
+                            </div>
+                            <button onclick="startVolleyball()" class="bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-xl font-extrabold px-10 py-3.5 rounded-full transition shadow-lg font-jua">
+                                시합 개시!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-600 py-6 text-center text-xs border-t border-slate-900">
+        <p>&copy; 2026 Ulsan Multi Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts for Tab Control and Game Operations -->
+    <script>
+        let currentTab = 'guide';
+
+        function switchTab(tabName) {
+            // Deactivate all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Reset navigation button designs
+            const tabs = ['guide', 'tetris', 'volleyball'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('btn-' + t);
+                btn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white";
+            });
+
+            // Set styling for the active tab's button
+            const activeBtn = document.getElementById('btn-' + tabName);
+            if (tabName === 'guide') activeBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white";
+            if (tabName === 'tetris') activeBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-violet-600 text-white";
+            if (tabName === 'volleyball') activeBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-emerald-600 text-white";
+
+            currentTab = tabName;
+
+            // Pause background processes depending on tab selection
+            if (tabName !== 'tetris') {
+                gameRunning = false;
+            }
+            if (tabName !== 'volleyball') {
+                vballActive = false;
+            } else {
+                resizeVolleyballCanvas();
+            }
+        }
+    </script>
+
+    <!-- TETRIS GAME ENGINE SCRIPT -->
+    <script>
+        const canvas = document.getElementById('game-canvas');
+        const context = canvas.getContext('2d');
+        const nextCanvas = document.getElementById('next-canvas');
+        const nextContext = nextCanvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+
+        // Block scaling factor
+        context.scale(20, 20);
+        nextContext.scale(20, 20);
+
+        function arenaSweep() {
+            let rowCount = 1;
+            outer: for (let y = arena.length - 1; y > 0; --y) {
+                for (let x = 0; x < arena[y].length; ++x) {
+                    if (arena[y][x] === 0) {
+                        continue outer;
+                    }
+                }
+                const row = arena.splice(y, 1)[0].fill(0);
+                arena.unshift(row);
+                ++y;
+                player.score += rowCount * 10;
+                rowCount *= 2;
+            }
+            updateScore();
+        }
+
+        function collide(arena, player) {
+            const [m, o] = [player.matrix, player.pos];
+            for (let y = 0; y < m.length; ++y) {
+                for (let x = 0; x < m[y].length; ++x) {
+                    if (m[y][x] !== 0 &&
+                       (arena[y + o.y] && arena[y + o.y][x + o.x]) !== 0) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function createMatrix(w, h) {
+            const matrix = [];
+            while (h--) {
+                matrix.push(new Array(w).fill(0));
+            }
+            return matrix;
+        }
+
+        function createPiece(type) {
+            if (type === 'T') {
+                return [
+                    [0, 0, 0],
+                    [1, 1, 1],
+                    [0, 1, 0],
+                ];
+            } else if (type === 'O') {
+                return [
+                    [2, 2],
+                    [2, 2],
+                ];
+            } else if (type === 'L') {
+                return [
+                    [0, 3, 0],
+                    [0, 3, 0],
+                    [0, 3, 3],
+                ];
+            } else if (type === 'J') {
+                return [
+                    [0, 4, 0],
+                    [0, 4, 0],
+                    [4, 4, 0],
+                ];
+            } else if (type === 'I') {
+                return [
+                    [0, 5, 0, 0],
+                    [0, 5, 0, 0],
+                    [0, 5, 0, 0],
+                    [0, 5, 0, 0],
+                ];
+            } else if (type === 'S') {
+                return [
+                    [0, 6, 6],
+                    [6, 6, 0],
+                    [0, 0, 0],
+                ];
+            } else if (type === 'Z') {
+                return [
+                    [7, 7, 0],
+                    [0, 7, 7],
+                    [0, 0, 0],
+                ];
+            }
+        }
+
+        const colors = [
+            null,
+            '#a855f7', // T - Violet
+            '#eab308', // O - Yellow
+            '#f97316', // L - Orange
+            '#3b82f6', // J - Blue
+            '#06b6d4', // I - Cyan
+            '#22c55e', // S - Green
+            '#ef4444', // Z - Red
+        ];
+
+        let nextPieceType = null;
+
+        function draw() {
+            context.fillStyle = '#1e293b';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawMatrix(arena, {x: 0, y: 0});
+            drawMatrix(player.matrix, player.pos);
+            drawNextPiece();
+        }
+
+        function drawMatrix(matrix, offset) {
+            matrix.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value !== 0) {
+                        context.fillStyle = colors[value];
+                        context.fillRect(x + offset.x, y + offset.y, 1, 1);
+                        context.lineWidth = 0.05;
+                        context.strokeStyle = '#0f172a';
+                        context.strokeRect(x + offset.x, y + offset.y, 1, 1);
+                    }
+                });
+            });
+        }
+
+        function drawNextPiece() {
+            nextContext.fillStyle = '#111827';
+            nextContext.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+            
+            if (nextPieceType) {
+                const matrix = createPiece(nextPieceType);
+                // Center the piece inside the 4x4 preview area (canvas is 80x80 scaled by 20 -> 4x4 coordinate area)
+                const offsetX = (4 - matrix[0].length) / 2;
+                const offsetY = (4 - matrix.length) / 2;
+                matrix.forEach((row, y) => {
+                    row.forEach((value, x) => {
+                        if (value !== 0) {
+                            nextContext.fillStyle = colors[value];
+                            nextContext.fillRect(x + offsetX, y + offsetY, 1, 1);
+                            nextContext.lineWidth = 0.05;
+                            nextContext.strokeStyle = '#0f172a';
+                            nextContext.strokeRect(x + offsetX, y + offsetY, 1, 1);
+                        }
+                    });
+                });
+            }
+        }
+
+        function merge(arena, player) {
+            player.matrix.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value !== 0) {
+                        arena[y + player.pos.y][x + player.pos.x] = value;
+                    }
+                });
+            });
+        }
+
+        function playerDrop() {
+            player.pos.y++;
+            if (collide(arena, player)) {
+                player.pos.y--;
+                merge(arena, player);
+                playerReset();
+                arenaSweep();
+                updateScore();
+            }
+            dropCounter = 0;
+        }
+
+        function playerMove(dir) {
+            player.pos.x += dir;
+            if (collide(arena, player)) {
+                player.pos.x -= dir;
+            }
+        }
+
+        function getRandomPieceType() {
+            const pieces = 'ILJOTSZ';
+            return pieces[pieces.length * Math.random() | 0];
+        }
+
+        function playerReset() {
+            if (!nextPieceType) {
+                nextPieceType = getRandomPieceType();
+            }
+            player.matrix = createPiece(nextPieceType);
+            nextPieceType = getRandomPieceType();
+
+            player.pos.y = 0;
+            player.pos.x = (arena[0].length / 2 | 0) -
+                           (player.matrix[0].length / 2 | 0);
+            if (collide(arena, player)) {
+                gameOver();
+            }
+        }
+
+        function playerRotate(dir) {
+            const pos = player.pos.x;
+            let offset = 1;
+            rotate(player.matrix, dir);
+            while (collide(arena, player)) {
+                player.pos.x += offset;
+                offset = -(offset + (offset > 0 ? 1 : -1));
+                if (offset > player.matrix[0].length) {
+                    rotate(player.matrix, -dir);
+                    player.pos.x = pos;
+                    return;
+                }
+            }
+        }
+
+        function rotate(matrix, dir) {
+            for (let y = 0; y < matrix.length; ++y) {
+                for (let x = 0; x < y; ++x) {
+                    [
+                        matrix[x][y],
+                        matrix[y][x],
+                    ] = [
+                        matrix[y][x],
+                        matrix[x][y],
+                    ];
+                }
+            }
+            if (dir > 0) {
+                matrix.forEach(row => row.reverse());
+            } else {
+                matrix.reverse();
+            }
+        }
+
+        let dropCounter = 0;
+        let dropInterval = 1000;
+        let lastTime = 0;
+        let gameRunning = false;
+
+        function update(time = 0) {
+            if (!gameRunning) return;
+            
+            const deltaTime = time - lastTime;
+            lastTime = time;
+
+            dropCounter += deltaTime;
+            if (dropCounter > dropInterval) {
+                playerDrop();
+            }
+
+            draw();
+            requestAnimationFrame(update);
+        }
+
+        function updateScore() {
+            scoreElement.innerText = player.score;
+            dropInterval = Math.max(100, 1000 - (player.score / 100) * 80);
+        }
+
+        const arena = createMatrix(12, 20);
+
+        const player = {
+            pos: {x: 0, y: 0},
+            matrix: null,
+            score: 0,
+        };
+
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hidden');
+            gameRunning = true;
+            resetGame();
+        }
+
+        function resetGame() {
+            arena.forEach(row => row.fill(0));
+            player.score = 0;
+            updateScore();
+            nextPieceType = null;
+            playerReset();
+            document.getElementById('game-over').classList.add('hidden');
+            gameRunning = true;
+            lastTime = performance.now();
+            update();
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            document.getElementById('game-over').classList.remove('hidden');
+        }
+
+        // Keydown controller restricted to 'tetris' tab
+        document.addEventListener('keydown', event => {
+            if (currentTab !== 'tetris' || !gameRunning) return;
+            if (event.keyCode === 37) {
+                playerMove(-1);
+            } else if (event.keyCode === 39) {
+                playerMove(1);
+            } else if (event.keyCode === 40) {
+                playerDrop();
+            } else if (event.keyCode === 38) {
+                playerRotate(1);
+            }
+        });
+    </script>
+
+    <!-- POKEMON VOLLEYBALL ENGINE SCRIPT -->
+    <script>
+        const vballCanvas = document.getElementById('gameCanvas');
+        const vballCtx = vballCanvas.getContext('2d');
+
+        // Physics parameters
+        const V_GRAVITY = 0.55;
+        const V_JUMP = -11.5;
+        const V_SPEED = 7.5;
+        const V_NET_W = 10;
+        const V_NET_H = 130;
+
+        let vballActive = false;
+        let vballScore1 = 0;
+        let vballScore2 = 0;
+
+        function resizeVolleyballCanvas() {
+            // Keep native coordinates as 800x500 to keep drawing logic uniform
+            vballCanvas.width = 800;
+            vballCanvas.height = 500;
+        }
+
+        const keysPressed = {};
+        window.addEventListener('keydown', e => {
+            keysPressed[e.code] = true;
+            // Prevent scrolling on arrows / WASD space inside games
+            if (currentTab !== 'guide' && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyW','KeyS','KeyA','KeyD'].includes(e.code)) {
+                e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', e => keysPressed[e.code] = false);
+
+        class VEntity {
+            constructor(x, y, radius, color, isP1) {
+                this.x = x;
+                this.y = y;
+                this.radius = radius;
+                this.color = color;
+                this.vx = 0;
+                this.vy = 0;
+                this.isGrounded = false;
+                this.isP1 = isP1;
+            }
+
+            draw() {
+                // Drawing body
+                vballCtx.beginPath();
+                vballCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                vballCtx.fillStyle = this.color;
+                vballCtx.fill();
+                vballCtx.strokeStyle = '#020617';
+                vballCtx.lineWidth = 3;
+                vballCtx.stroke();
+                vballCtx.closePath();
+
+                // Custom details to match Pokemon style without heavy textures
+                if (this.isP1) {
+                    // Pikachu Red Cheeks
+                    vballCtx.beginPath();
+                    vballCtx.arc(this.x + 8, this.y + 4, 6, 0, Math.PI * 2);
+                    vballCtx.fillStyle = '#ef4444';
+                    vballCtx.fill();
+                    vballCtx.closePath();
+
+                    // Ears
+                    vballCtx.beginPath();
+                    vballCtx.moveTo(this.x - 15, this.y - 15);
+                    vballCtx.lineTo(this.x - 22, this.y - 35);
+                    vballCtx.lineTo(this.x - 5, this.y - 20);
+                    vballCtx.fillStyle = '#fbbf24';
+                    vballCtx.fill();
+                    vballCtx.stroke();
+                    vballCtx.closePath();
+
+                    vballCtx.beginPath();
+                    vballCtx.moveTo(this.x + 15, this.y - 15);
+                    vballCtx.lineTo(this.x + 22, this.y - 35);
+                    vballCtx.lineTo(this.x + 5, this.y - 20);
+                    vballCtx.fillStyle = '#fbbf24';
+                    vballCtx.fill();
+                    vballCtx.stroke();
+                    vballCtx.closePath();
+                } else {
+                    // Piplup Blue mask/beak highlights
+                    vballCtx.beginPath();
+                    vballCtx.arc(this.x - 3, this.y, 4, 0, Math.PI * 2);
+                    vballCtx.fillStyle = 'white';
+                    vballCtx.fill();
+                    vballCtx.closePath();
+
+                    // Beak
+                    vballCtx.beginPath();
+                    vballCtx.moveTo(this.x - 8, this.y - 3);
+                    vballCtx.lineTo(this.x - 18, this.y + 3);
+                    vballCtx.lineTo(this.x - 8, this.y + 5);
+                    vballCtx.fillStyle = '#f59e0b';
+                    vballCtx.fill();
+                    vballCtx.stroke();
+                    vballCtx.closePath();
+                }
+
+                // Eyes
+                vballCtx.fillStyle = '#020617';
+                const eyeSide = this.isP1 ? 10 : -10;
+                vballCtx.beginPath();
+                vballCtx.arc(this.x + eyeSide, this.y - 6, 3, 0, Math.PI * 2);
+                vballCtx.fill();
+            }
+        }
+
+        const vP1 = new VEntity(150, 400, 26, '#fbbf24', true);  // Pikachu Yellow
+        const vP2 = new VEntity(650, 400, 26, '#3b82f6', false); // Piplup Blue
+        const vBall = new VEntity(400, 100, 16, '#ef4444', false); // Pokeball
+
+        function resetVBall(winner) {
+            vBall.x = winner === 1 ? 200 : 600;
+            vBall.y = 100;
+            vBall.vx = 0;
+            vBall.vy = 0;
+            vP1.x = 150; vP1.y = 400;
+            vP2.x = 650; vP2.y = 400;
+        }
+
+        function updateVolleyball() {
+            if (!vballActive || currentTab !== 'volleyball') return;
+
+            // Player 1 controller (WASD)
+            if (keysPressed['KeyA'] && vP1.x > vP1.radius) vP1.vx = -V_SPEED;
+            else if (keysPressed['KeyD'] && vP1.x < 400 - vP1.radius - (V_NET_W/2)) vP1.vx = V_SPEED;
+            else vP1.vx = 0;
+            
+            if (keysPressed['KeyW'] && vP1.isGrounded) {
+                vP1.vy = V_JUMP;
+                vP1.isGrounded = false;
+            }
+
+            // Player 2 controller (Arrows)
+            if (keysPressed['ArrowLeft'] && vP2.x > 400 + vP2.radius + (V_NET_W/2)) vP2.vx = -V_SPEED;
+            else if (keysPressed['ArrowRight'] && vP2.x < 800 - vP2.radius) vP2.vx = V_SPEED;
+            else vP2.vx = 0;
+
+            if (keysPressed['ArrowUp'] && vP2.isGrounded) {
+                vP2.vy = V_JUMP;
+                vP2.isGrounded = false;
+            }
+
+            // Ground limit setting based on canvas coordinates
+            const groundLevel = 500 * 0.75;
+
+            // Apply gravity and update player coordinates
+            [vP1, vP2].forEach(p => {
+                p.vy += V_GRAVITY;
+                p.x += p.vx;
+                p.y += p.vy;
+
+                const limitY = groundLevel - p.radius;
+                if (p.y > limitY) {
+                    p.y = limitY;
+                    p.vy = 0;
+                    p.isGrounded = true;
+                }
+            });
+
+            // Ball physics update
+            vBall.vy += V_GRAVITY * 0.55;
+            vBall.x += vBall.vx;
+            vBall.y += vBall.vy;
+
+            // Ball wall collision
+            if (vBall.x - vBall.radius < 0) {
+                vBall.x = vBall.radius;
+                vBall.vx *= -1;
+            }
+            if (vBall.x + vBall.radius > 800) {
+                vBall.x = 800 - vBall.radius;
+                vBall.vx *= -1;
+            }
+
+            // Ball Net Collision
+            const netTopY = groundLevel - V_NET_H;
+            if (vBall.y > netTopY && Math.abs(vBall.x - 400) < vBall.radius + (V_NET_W / 2)) {
+                vBall.vx *= -1.02; // Bounce slightly off the net
+                vBall.x = vBall.x < 400 ? 400 - (V_NET_W / 2) - vBall.radius : 400 + (V_NET_W / 2) + vBall.radius;
+            }
+
+            // Score check upon ground touch
+            if (vBall.y + vBall.radius > groundLevel) {
+                if (vBall.x < 400) {
+                    vballScore2++;
+                    document.getElementById('score2').innerText = vballScore2;
+                    resetVBall(2);
+                } else {
+                    vballScore1++;
+                    document.getElementById('score1').innerText = vballScore1;
+                    resetVBall(1);
+                }
+            }
+
+            // Player vs Ball collision handler
+            [vP1, vP2].forEach((p, idx) => {
+                const dx = vBall.x - p.x;
+                const dy = vBall.y - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < vBall.radius + p.radius) {
+                    // Calculate bounce vector angles
+                    const angle = Math.atan2(dy, dx);
+                    const power = 11;
+                    
+                    // Spike checking trigger
+                    const isSpiking = (idx === 0) ? keysPressed['KeyF'] : keysPressed['ArrowDown'];
+                    
+                    if (isSpiking) {
+                        vBall.vx = (idx === 0 ? 1 : -1) * 14.5;
+                        vBall.vy = 8;
+                    } else {
+                        vBall.vx = Math.cos(angle) * power;
+                        vBall.vy = Math.sin(angle) * power - 4;
+                    }
+                }
+            });
+
+            renderVolleyball();
+            requestAnimationFrame(updateVolleyball);
+        }
+
+        function renderVolleyball() {
+            vballCtx.clearRect(0, 0, 800, 500);
+
+            // Sky & ground line rendering
+            const groundY = 500 * 0.75;
+            
+            // Sky background
+            const skyGradient = vballCtx.createLinearGradient(0, 0, 0, groundY);
+            skyGradient.addColorStop(0, '#0284c7');
+            skyGradient.addColorStop(1, '#bae6fd');
+            vballCtx.fillStyle = skyGradient;
+            vballCtx.fillRect(0, 0, 800, groundY);
+
+            // Sandy beach ground
+            vballCtx.fillStyle = '#f59e0b';
+            vballCtx.fillRect(0, groundY, 800, 500 - groundY);
+
+            // Ocean shore detail
+            vballCtx.fillStyle = '#0f766e';
+            vballCtx.fillRect(0, groundY, 800, 8);
+
+            // Draw Net
+            vballCtx.fillStyle = '#64748b';
+            vballCtx.fillRect(400 - (V_NET_W / 2), groundY - V_NET_H, V_NET_W, V_NET_H);
+            vballCtx.fillStyle = '#cbd5e1';
+            vballCtx.fillRect(400 - (V_NET_W / 2), groundY - V_NET_H, V_NET_W, 6);
+
+            // Draw Characters
+            vP1.draw();
+            vP2.draw();
+
+            // Draw Pokeball
+            vballCtx.save();
+            vballCtx.translate(vBall.x, vBall.y);
+            
+            // Upper half: Red
+            vballCtx.beginPath();
+            vballCtx.arc(0, 0, vBall.radius, Math.PI, 0);
+            vballCtx.fillStyle = '#ef4444';
+            vballCtx.fill();
+            vballCtx.closePath();
+
+            // Lower half: White
+            vballCtx.beginPath();
+            vballCtx.arc(0, 0, vBall.radius, 0, Math.PI);
+            vballCtx.fillStyle = '#f8fafc';
+            vballCtx.fill();
+            vballCtx.closePath();
+
+            // Central separation line
+            vballCtx.beginPath();
+            vballCtx.rect(-vBall.radius, -1.5, vBall.radius * 2, 3);
+            vballCtx.fillStyle = '#020617';
+            vballCtx.fill();
+            vballCtx.closePath();
+
+            // Center button circle
+            vballCtx.beginPath();
+            vballCtx.arc(0, 0, 4, 0, Math.PI * 2);
+            vballCtx.fillStyle = 'white';
+            vballCtx.strokeStyle = '#020617';
+            vballCtx.lineWidth = 1.5;
+            vballCtx.stroke();
+            vballCtx.fill();
+            vballCtx.closePath();
+
+            vballCtx.restore();
+        }
+
+        function startVolleyball() {
+            document.getElementById('vball-startMenu').style.display = 'none';
+            vballActive = true;
+            vballScore1 = 0;
+            vballScore2 = 0;
+            document.getElementById('score1').innerText = '0';
+            document.getElementById('score2').innerText = '0';
+            resetVBall(1);
+            updateVolleyball();
+        }
+
+        // Initialize display configuration on startup
+        resizeVolleyballCanvas();
+        renderVolleyball();
+    </script>
+</body>
+</html>
